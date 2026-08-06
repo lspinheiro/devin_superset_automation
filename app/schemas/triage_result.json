@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Triage Result",
+  "type": "object",
+  "properties": {
+    "classification": {
+      "type": "string",
+      "enum": ["bug", "documentation", "feature", "other"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["implement", "review", "pause", "cancel"]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": ["classification", "priority", "recommendation", "reasoning"]
+}
