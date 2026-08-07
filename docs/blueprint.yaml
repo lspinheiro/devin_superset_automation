@@ -1,0 +1,56 @@
+# Devin blueprint for the Superset fork (lspinheiro/superset).
+# Paste into Settings > Environment > Blueprints > <fork> > Editor.
+# Commands run from the repo root.
+#
+# initialize  = one-time setup; persists in the snapshot.
+# maintenance = dependency install/update; runs during builds, surfaced to the
+#               agent at session start.
+# knowledge   = per-repo reference loaded into every session's context.
+# No secrets section: sessions need no credentials (Devin's GitHub App handles
+# clone/push, and the controller design keeps tokens out of sessions).
+
+initialize: |
+  # System libraries needed to build Superset's Python DB drivers
+  sudo apt-get update
+  sudo apt-get install -y build-essential libpq-dev default-libmysqlclient-dev \
+    libsasl2-dev libldap2-dev pkg-config
+  # Toolchains — align versions with superset-frontend/package.json "engines"
+  # and the repo's supported Python before first build
+  source ~/.nvm/nvm.sh && nvm install 20 && nvm alias default 20
+  pyenv install -s 3.11 && pyenv global 3.11
+
+maintenance: |
+  # Backend dependencies + git hooks
+  pip install -r requirements/development.txt
+  pre-commit install
+  # Frontend dependencies (the slow step; ~1h per-step timeout applies, not 5min)
+  (cd superset-frontend && npm ci)
+
+knowledge:
+  - name: test-backend
+    contents: |
+      Scoped backend tests only, from the repo root: pytest tests/unit_tests/<path>.
+      Never run the full pytest suite. Unit tests mirror module paths
+      (superset/mcp_service/... -> tests/unit_tests/mcp_service/...).
+      CI runs backend tests on MySQL, PostgreSQL and SQLite; engine-specific
+      SQL is a common failure mode.
+  - name: test-frontend
+    contents: |
+      Scoped frontend tests only, from superset-frontend/:
+      npm run test -- <file>. Never run the full Jest suite.
+      Chart plugin tests live in plugins/plugin-chart-echarts/test/<Chart>/.
+  - name: lint
+    contents: |
+      Before committing: pre-commit run --files <changed files> (repo root).
+      From superset-frontend/: npm run lint and npm run type.
+  - name: pr-conventions
+    contents: |
+      PR titles follow Conventional Commits: type(scope): description, with
+      types build|chore|ci|docs|feat|fix|perf|refactor|style|test|other
+      (enforced by the PR Lint CI check). Open draft PRs only; include
+      "Closes #<issue>" in the description; UI changes need before/after
+      screenshots.
+  - name: no-local-app
+    contents: |
+      Do not start the Superset dev server or docker-compose. Verification for
+      agent tasks is scoped unit tests and lint only.

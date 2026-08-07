@@ -1,0 +1,25 @@
+{
+  "repository": "apache/superset",
+  "selected_at": "2026-08-07",
+  "criteria": "2 small issues for pipeline testing; the 10-issue set in selected_issues.json is reserved for the recorded run",
+  "issues": [
+    {
+      "number": 42702,
+      "title": "Timeseries Bar (stacked): zero-value series label overlaps the adjacent segment's label when percentage_threshold is 0",
+      "type": "chart-rendering-bug",
+      "labels": ["good first issue", "viz:charts:echarts", "viz:charts:timeseries"],
+      "url": "https://github.com/apache/superset/issues/42702",
+      "created_at": "2026-08-03",
+      "summary": "On stacked ECharts timeseries bar charts with percentage_threshold set to 0, series whose value is zero still render a data label, and it overlaps the label of the adjacent non-zero segment. Expected: labels for zero-value segments are suppressed when they cannot render without collision."
+    },
+    {
+      "number": 38215,
+      "title": "Increase dataset edit modal size using more of the available screen space",
+      "type": "ui-enhancement",
+      "labels": [],
+      "url": "https://github.com/apache/superset/issues/38215",
+      "created_at": "2026-06-20",
+      "summary": "The Edit Dataset modal opens at a small fixed size, forcing scrolling inside its tabs while most of the viewport stays unused. Request: let the modal use more of the available screen space (responsive sizing), keeping current behaviour on small screens."
+    }
+  ]
+}
