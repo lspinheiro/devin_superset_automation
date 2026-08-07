@@ -1,0 +1,29 @@
+# Secrets — never bake into the image
+.env
+.envrc
+
+# Local environments and caches
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+
+# VCS and editor
+.git
+.gitignore
+.idea
+.vscode
+
+# Local state and run artifacts
+*.db
+*.db-wal
+*.db-shm
+seeded_issues.json
+
+# Docs not needed at runtime (selected_issues.json is copied explicitly)
+devin/*.md
+devin/blueprint.yaml
+README.md
+AGENTS.md
+CLAUDE.md
