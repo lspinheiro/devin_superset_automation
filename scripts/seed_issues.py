@@ -1,5 +1,5 @@
 """
-Replay devin/selected_issues.json into the fork as seeded issues.
+Replay docs/selected_issues.json into the fork as seeded issues.
 
 Idempotent: titles already recorded in seeded_issues.json are skipped, and
 labels are created (idempotently) before use so `gh issue create` never fails
@@ -33,7 +33,7 @@ def _gh(*args: str) -> subprocess.CompletedProcess:
 
 def main() -> None:
     repo = _env("GH_REPO")
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "devin" / "selected_issues.json"
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "selected_issues.json"
     data = json.loads(source.read_text())
     issues = data["issues"]
     seeded: dict = json.loads(SEEDED_PATH.read_text()) if SEEDED_PATH.exists() else {}

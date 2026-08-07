@@ -22,8 +22,9 @@ __pycache__
 seeded_issues.json
 
 # Docs not needed at runtime (selected_issues.json is copied explicitly)
-devin/*.md
-devin/blueprint.yaml
+docs/*.md
+docs/blueprint.yaml
+docs/playbooks
 README.md
 AGENTS.md
 CLAUDE.md

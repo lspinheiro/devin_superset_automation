@@ -213,6 +213,9 @@ def _report_data(since_iso: str) -> dict:
         "unauthorised_commands_refused": kinds.get("command_unauthorised", 0),
         "acu_spent_total": round(sum(w.get("acu_spent") or 0 for w in workflows), 2),
         "success_rate": round(len(merged) / len(terminal), 2) if terminal else None,
+        "sessions_created": kinds.get("triage_started", 0) + kinds.get("implementation_started", 0),
+        "acu_note": "per-session ACU metering is not exposed by the API on this plan; "
+                    "see the Devin portal (Settings > Usage & Limits) for spend",
         "needs_human_now": waiting,
         "cycle_times": _stage_durations(events),
         "event_counts": kinds,
@@ -328,7 +331,7 @@ def _render_report_html(data: dict, since_hours: int) -> str:
         ("PRs merged", data["prs_merged"]),
         ("Success rate", "-" if data["success_rate"] is None else f"{data['success_rate'] * 100:.0f}%"),
         ("Escalations", data["escalations"]),
-        ("ACU spent", data["acu_spent_total"]),
+        ("Devin sessions", data["sessions_created"]),
     ]
     tile_html = "".join(
         f'<div class="tile"><div class="tlabel">{label}</div><div class="tvalue">{value}</div></div>'
@@ -406,9 +409,9 @@ async def report(request: Request, since_hours: int = 168, format: str | None = 
         f"(findings forwarded: {data['review_findings_forwarded']})",
         f"- PRs merged: {data['prs_merged']} (success rate: {data['success_rate']})",
         f"- Escalations to humans: {data['escalations']}",
-        f"- ACU spent: {data['acu_spent_total']}",
-        f"- Awaiting human action now: "
-        ", ".join(f"#{i['issue']} ({i['action']})" for i in data["needs_human_now"]) or "none",
+        f"- Devin sessions created: {data['sessions_created']} ({data['acu_note']})",
+        "- Awaiting human action now: "
+        + (", ".join(f"#{i['issue']} ({i['action']})" for i in data["needs_human_now"]) or "none"),
         "",
         "| Stage | Samples | Median | Max |", "|---|---|---|---|",
         *[

@@ -16,7 +16,7 @@ RUN uv sync --frozen --no-install-project --no-dev
 # Application code (".dockerignore" keeps .env, .venv, .git etc. out).
 COPY app ./app
 COPY scripts ./scripts
-COPY devin/selected_issues.json ./devin/selected_issues.json
+COPY docs/selected_issues.json docs/test_issues.json ./docs/
 
 RUN mkdir -p /data
 VOLUME /data

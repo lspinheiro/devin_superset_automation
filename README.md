@@ -105,7 +105,7 @@ is a latency upgrade; see "Event delivery modes" below.)
 
 ```bash
 python3 scripts/seed_issues.py                        # full 10-issue set
-python3 scripts/seed_issues.py devin/test_issues.json # 2-issue test set
+python3 scripts/seed_issues.py docs/test_issues.json # 2-issue test set
 ```
 
 Seeding is idempotent (`seeded_issues.json` records what exists). Within one
@@ -216,6 +216,6 @@ app/            controller: FastAPI app, event handlers, reconcile loop,
                 Devin/GitHub clients, policy, prompts, SQLite store
 app/schemas/    JSON Schemas enforced on session structured output
 scripts/        seed_issues.py (create issues in the fork), simulate.py
-devin/          issue datasets (selected_issues.json, test_issues.json)
+docs/           issue datasets (selected_issues.json, test_issues.json)
 slides/         presentation deck (npx @slidev/cli slides/slides.md --open)
 ```
