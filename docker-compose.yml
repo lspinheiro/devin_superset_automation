@@ -5,8 +5,9 @@ services:
     env_file: .env
     volumes: ["agent-data:/data"]
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/status"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
       interval: 30s
+      start_period: 15s
 
 volumes:
   agent-data:

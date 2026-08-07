@@ -3,32 +3,54 @@
   "title": "Implementation Result",
   "type": "object",
   "properties": {
-    "success": {
+    "issue_revision": {
+      "type": "string",
+      "description": "The revision hash from the prompt header, echoed back"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["pr_opened", "pr_updated", "blocked", "needs_human", "stale_revision", "failed"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "What was changed and why, in PR-description register"
+    },
+    "pr_url": {
+      "type": ["string", "null"],
+      "description": "Draft PR URL; null when no PR was opened"
+    },
+    "tests_run": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Exact commands executed, e.g. 'npm run test -- transformProps.test.ts'"
+    },
+    "tests_passed": {
       "type": "boolean"
     },
-    "pull_request_number": {
-      "type": "integer"
-    },
-    "commit_hash": {
-      "type": "string"
-    },
-    "test_results": {
-      "type": "object",
-      "properties": {
-        "passed": {
-          "type": "integer"
+    "acceptance_criteria_status": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": { "type": "string" },
+          "met": { "type": "boolean" },
+          "evidence": { "type": "string" }
         },
-        "failed": {
-          "type": "integer"
-        },
-        "skipped": {
-          "type": "integer"
-        }
+        "required": ["criterion", "met"]
       }
     },
-    "reasoning": {
-      "type": "string"
+    "questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Material requirements that need a human answer; required when outcome is needs_human"
+    },
+    "blocking_reason": {
+      "type": ["string", "null"],
+      "description": "Why work stopped; required when outcome is blocked, stale_revision or failed"
     }
   },
-  "required": ["success", "reasoning"]
+  "required": [
+    "issue_revision", "outcome", "summary", "tests_run", "tests_passed",
+    "acceptance_criteria_status"
+  ]
 }

@@ -3,21 +3,75 @@
   "title": "Triage Result",
   "type": "object",
   "properties": {
+    "issue_revision": {
+      "type": "string",
+      "description": "The revision hash from the prompt header, echoed back"
+    },
     "classification": {
       "type": "string",
-      "enum": ["bug", "documentation", "feature", "other"]
+      "enum": ["bug", "feature", "documentation", "test", "question", "security", "duplicate", "invalid"]
+    },
+    "suggested_labels": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Topical labels only; the controller checks them against an allowlist"
     },
     "priority": {
       "type": "string",
       "enum": ["high", "medium", "low"]
     },
-    "recommendation": {
+    "recommended_action": {
       "type": "string",
-      "enum": ["implement", "review", "pause", "cancel"]
+      "enum": ["request_information", "await_approval", "implement", "human_only", "close", "no_action"]
     },
-    "reasoning": {
-      "type": "string"
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Information needed from a human; required when recommended_action is request_information"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Verifiable outcomes, each checkable by a test or command"
+    },
+    "affected_areas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "frontend:chart-plugins", "frontend:explore", "frontend:dashboard",
+          "frontend:native-filters", "frontend:i18n", "backend:mcp-service",
+          "backend:rest-api", "backend:import-export", "backend:i18n",
+          "testing:e2e", "docs"
+        ]
+      }
+    },
+    "test_expectations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Concrete test entry points, e.g. 'npm run test -- <file>' or 'pytest tests/unit_tests/<path>'"
+    },
+    "implementation_brief": {
+      "type": "string",
+      "description": "Fix location, approach, and validation commands"
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "description": "Human-readable explanation, no private reasoning traces"
     }
   },
-  "required": ["classification", "priority", "recommendation", "reasoning"]
+  "required": [
+    "issue_revision", "classification", "priority", "recommended_action",
+    "confidence", "risk", "acceptance_criteria", "affected_areas",
+    "implementation_brief", "reasoning_summary"
+  ]
 }
